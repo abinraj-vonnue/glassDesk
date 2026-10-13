@@ -1,0 +1,29 @@
+import json
+import os
+import unittest
+from contextlib import redirect_stderr
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from src import settings
+
+
+class SettingsTests(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.path = Path(directory.name) / "settings.json"
+        self.original_settings_path = settings.settings_path
+        path_patch = patch.object(settings, "settings_path", return_value=self.path)
+        path_patch.start()
+        self.addCleanup(path_patch.stop)
+
+    def write(self, data):
+        self.path.write_text(json.dumps(data), encoding="utf-8")
+
+
+    def test_absolute_config_path(self):
+        with patch.dict(os.environ, {"XDG_CONFIG_HOME": "/tmp/glasspanel-tests"}):
+            self.assertEqual(self.original_settings_path(), Path("/tmp/glasspanel-tests/glasspanel/settings.json"))
