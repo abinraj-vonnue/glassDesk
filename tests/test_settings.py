@@ -27,3 +27,8 @@ class SettingsTests(unittest.TestCase):
     def test_absolute_config_path(self):
         with patch.dict(os.environ, {"XDG_CONFIG_HOME": "/tmp/glasspanel-tests"}):
             self.assertEqual(self.original_settings_path(), Path("/tmp/glasspanel-tests/glasspanel/settings.json"))
+
+
+    def test_missing_config_path(self):
+        with patch.dict(os.environ, {}, clear=True), patch.object(Path, "home", return_value=Path("/home/test")):
+            self.assertEqual(self.original_settings_path(), Path("/home/test/.config/glasspanel/settings.json"))
