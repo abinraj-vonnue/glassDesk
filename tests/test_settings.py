@@ -37,3 +37,8 @@ class SettingsTests(unittest.TestCase):
     def test_relative_config_path(self):
         with patch.dict(os.environ, {"XDG_CONFIG_HOME": "relative"}), patch.object(Path, "home", return_value=Path("/home/test")):
             self.assertEqual(self.original_settings_path(), Path("/home/test/.config/glasspanel/settings.json"))
+
+
+    def test_first_run_defaults(self):
+        self.assertEqual(settings.load_settings(), settings.DEFAULTS)
+        self.assertEqual(json.loads(self.path.read_text(encoding="utf-8")), settings.DEFAULTS)
