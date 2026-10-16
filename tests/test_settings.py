@@ -42,3 +42,10 @@ class SettingsTests(unittest.TestCase):
     def test_first_run_defaults(self):
         self.assertEqual(settings.load_settings(), settings.DEFAULTS)
         self.assertEqual(json.loads(self.path.read_text(encoding="utf-8")), settings.DEFAULTS)
+
+
+    def test_independent_settings_results(self):
+        loaded = settings.load_settings()
+        loaded["tiles"]["clock"] = False
+        self.assertTrue(settings.load_settings()["tiles"]["clock"])
+        self.assertTrue(settings.DEFAULTS["tiles"]["clock"])
