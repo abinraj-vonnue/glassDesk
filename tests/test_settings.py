@@ -75,3 +75,10 @@ class SettingsTests(unittest.TestCase):
         self.write({"version": 1})
         with patch.object(Path, "read_text", side_effect=PermissionError), redirect_stderr(StringIO()):
             self.assertEqual(settings.load_settings(), settings.DEFAULTS)
+
+
+    def test_nonobject_settings(self):
+        self.write(["clock"])
+        with redirect_stderr(StringIO()) as errors:
+            self.assertEqual(settings.load_settings(), settings.DEFAULTS)
+        self.assertIn("unsupported settings format", errors.getvalue())
