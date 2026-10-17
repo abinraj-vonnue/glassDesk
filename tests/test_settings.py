@@ -69,3 +69,9 @@ class SettingsTests(unittest.TestCase):
         self.path.write_bytes(bytes([255]))
         with redirect_stderr(StringIO()):
             self.assertEqual(settings.load_settings(), settings.DEFAULTS)
+
+
+    def test_settings_read_failure(self):
+        self.write({"version": 1})
+        with patch.object(Path, "read_text", side_effect=PermissionError), redirect_stderr(StringIO()):
+            self.assertEqual(settings.load_settings(), settings.DEFAULTS)
