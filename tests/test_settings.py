@@ -55,3 +55,11 @@ class SettingsTests(unittest.TestCase):
         with patch.object(settings, "_write_defaults", side_effect=PermissionError), redirect_stderr(StringIO()) as errors:
             self.assertEqual(settings.load_settings(), settings.DEFAULTS)
         self.assertIn("could not create settings file", errors.getvalue())
+
+
+    def test_malformed_settings_(self):
+        self.path.write_text("{", encoding="utf-8")
+        with redirect_stderr(StringIO()) as errors:
+            self.assertEqual(settings.load_settings(), settings.DEFAULTS)
+        self.assertIn("could not read settings file", errors.getvalue())
+        self.assertEqual(self.path.read_text(encoding="utf-8"), "{")
