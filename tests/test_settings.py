@@ -63,3 +63,9 @@ class SettingsTests(unittest.TestCase):
             self.assertEqual(settings.load_settings(), settings.DEFAULTS)
         self.assertIn("could not read settings file", errors.getvalue())
         self.assertEqual(self.path.read_text(encoding="utf-8"), "{")
+
+
+    def test_invalid_settings_encoding(self):
+        self.path.write_bytes(bytes([255]))
+        with redirect_stderr(StringIO()):
+            self.assertEqual(settings.load_settings(), settings.DEFAULTS)
