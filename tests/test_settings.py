@@ -49,3 +49,9 @@ class SettingsTests(unittest.TestCase):
         loaded["tiles"]["clock"] = False
         self.assertTrue(settings.load_settings()["tiles"]["clock"])
         self.assertTrue(settings.DEFAULTS["tiles"]["clock"])
+
+
+    def test_settings_creation_failure(self):
+        with patch.object(settings, "_write_defaults", side_effect=PermissionError), redirect_stderr(StringIO()) as errors:
+            self.assertEqual(settings.load_settings(), settings.DEFAULTS)
+        self.assertIn("could not create settings file", errors.getvalue())
