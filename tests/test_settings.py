@@ -88,3 +88,9 @@ class SettingsTests(unittest.TestCase):
         self.write({"clock": {"format": "12h"}})
         with redirect_stderr(StringIO()):
             self.assertEqual(settings.load_settings()["clock"]["format"], "24h")
+
+
+    def test_unsupported_settings_version(self):
+        self.write({"version": 2, "clock": {"format": "12h"}})
+        with redirect_stderr(StringIO()):
+            self.assertEqual(settings.load_settings(), settings.DEFAULTS)
