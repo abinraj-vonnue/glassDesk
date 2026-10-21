@@ -15,3 +15,8 @@ class SystemInfoTests(unittest.TestCase):
     def test_missing_model_entry(self):
         with patch("builtins.open", mock_open(read_data="processor : 0\n")):
             self.assertEqual(sysinfo.cpu_model(), "Processor")
+
+
+    def test_unreadable_information(self):
+        with patch("builtins.open", side_effect=OSError):
+            self.assertEqual(sysinfo.cpu_model(), "Processor")
