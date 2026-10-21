@@ -127,3 +127,8 @@ class SettingsTests(unittest.TestCase):
     def test_unknown_tile_settings(self):
         self.write({"version": 1, "tiles": {"unknown": True}})
         self.assertNotIn("unknown", settings.load_settings()["tiles"])
+
+
+    def test_malformed_preference_sections(self):
+        self.write({"version": 1, "clock": "12h", "tiles": []})
+        self.assertEqual(settings.load_settings(), settings.DEFAULTS)
