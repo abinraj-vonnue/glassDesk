@@ -105,3 +105,8 @@ class SettingsTests(unittest.TestCase):
     def test_12_hour_clock_preference(self):
         self.write({"version": 1, "clock": {"format": "12h"}})
         self.assertEqual(settings.load_settings()["clock"]["format"], "12h")
+
+
+    def test_invalid_clock_preference(self):
+        self.write({"version": 1, "clock": {"format": "24-hour"}})
+        self.assertEqual(settings.load_settings()["clock"]["format"], "24h")
