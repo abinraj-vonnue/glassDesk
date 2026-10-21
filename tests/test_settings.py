@@ -110,3 +110,9 @@ class SettingsTests(unittest.TestCase):
     def test_invalid_clock_preference(self):
         self.write({"version": 1, "clock": {"format": "24-hour"}})
         self.assertEqual(settings.load_settings()["clock"]["format"], "24h")
+
+
+    def test_disabled_tile_preference(self):
+        self.write({"version": 1, "tiles": {"network": False}})
+        self.assertFalse(settings.load_settings()["tiles"]["network"])
+        self.assertTrue(settings.load_settings()["tiles"]["clock"])
