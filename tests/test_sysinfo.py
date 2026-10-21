@@ -10,3 +10,8 @@ class SystemInfoTests(unittest.TestCase):
     def test__model_cleanup(self):
         with patch("builtins.open", mock_open(read_data="model name : 12th Gen Intel(R) Core(TM) CPU @ 2.10GHz\n")):
             self.assertEqual(sysinfo.cpu_model(), "Intel Core")
+
+
+    def test_missing_model_entry(self):
+        with patch("builtins.open", mock_open(read_data="processor : 0\n")):
+            self.assertEqual(sysinfo.cpu_model(), "Processor")
