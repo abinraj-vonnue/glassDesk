@@ -1,0 +1,12 @@
+import unittest
+from types import SimpleNamespace
+from unittest.mock import mock_open, patch
+
+from src import sysinfo
+
+
+class SystemInfoTests(unittest.TestCase):
+
+    def test__model_cleanup(self):
+        with patch("builtins.open", mock_open(read_data="model name : 12th Gen Intel(R) Core(TM) CPU @ 2.10GHz\n")):
+            self.assertEqual(sysinfo.cpu_model(), "Intel Core")
