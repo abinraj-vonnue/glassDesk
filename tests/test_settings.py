@@ -122,3 +122,8 @@ class SettingsTests(unittest.TestCase):
         self.write({"version": 1, "tiles": {"network": 0, "clock": "false"}})
         self.assertTrue(settings.load_settings()["tiles"]["network"])
         self.assertTrue(settings.load_settings()["tiles"]["clock"])
+
+
+    def test_unknown_tile_settings(self):
+        self.write({"version": 1, "tiles": {"unknown": True}})
+        self.assertNotIn("unknown", settings.load_settings()["tiles"])
