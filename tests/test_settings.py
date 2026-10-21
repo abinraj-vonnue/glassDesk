@@ -116,3 +116,9 @@ class SettingsTests(unittest.TestCase):
         self.write({"version": 1, "tiles": {"network": False}})
         self.assertFalse(settings.load_settings()["tiles"]["network"])
         self.assertTrue(settings.load_settings()["tiles"]["clock"])
+
+
+    def test_invalid_tile_preference_types(self):
+        self.write({"version": 1, "tiles": {"network": 0, "clock": "false"}})
+        self.assertTrue(settings.load_settings()["tiles"]["network"])
+        self.assertTrue(settings.load_settings()["tiles"]["clock"])
