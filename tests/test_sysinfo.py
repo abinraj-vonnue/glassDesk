@@ -20,3 +20,8 @@ class SystemInfoTests(unittest.TestCase):
     def test_unreadable_information(self):
         with patch("builtins.open", side_effect=OSError):
             self.assertEqual(sysinfo.cpu_model(), "Processor")
+
+
+    def test__counter_parsing(self):
+        with patch("builtins.open", mock_open(read_data="cpu  1 2 3 4 5 6 7 8 9 10\n")):
+            self.assertEqual(sysinfo.CpuSampler._read(), (36, 9))
