@@ -25,3 +25,8 @@ class SystemInfoTests(unittest.TestCase):
     def test__counter_parsing(self):
         with patch("builtins.open", mock_open(read_data="cpu  1 2 3 4 5 6 7 8 9 10\n")):
             self.assertEqual(sysinfo.CpuSampler._read(), (36, 9))
+
+
+    def test_malformed_counters(self):
+        with patch("builtins.open", mock_open(read_data="cpu bad\n")):
+            self.assertIsNone(sysinfo.CpuSampler._read())
