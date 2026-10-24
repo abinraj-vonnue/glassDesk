@@ -30,3 +30,8 @@ class SystemInfoTests(unittest.TestCase):
     def test_malformed_counters(self):
         with patch("builtins.open", mock_open(read_data="cpu bad\n")):
             self.assertIsNone(sysinfo.CpuSampler._read())
+
+
+    def test__usage_by_counter_delta(self):
+        with patch.object(sysinfo.CpuSampler, "_read", side_effect=[(100, 40), (200, 65)]):
+            self.assertEqual(sysinfo.CpuSampler().percent(), 75.0)
