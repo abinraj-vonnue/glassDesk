@@ -40,3 +40,8 @@ class SystemInfoTests(unittest.TestCase):
     def test__usage_without_a_baseline(self):
         with patch.object(sysinfo.CpuSampler, "_read", side_effect=[None, (200, 65)]):
             self.assertEqual(sysinfo.CpuSampler().percent(), 0.0)
+
+
+    def test_nonincreasing_counters(self):
+        with patch.object(sysinfo.CpuSampler, "_read", side_effect=[(100, 40), (99, 40)]):
+            self.assertEqual(sysinfo.CpuSampler().percent(), 0.0)
