@@ -45,3 +45,9 @@ class SystemInfoTests(unittest.TestCase):
     def test_nonincreasing_counters(self):
         with patch.object(sysinfo.CpuSampler, "_read", side_effect=[(100, 40), (99, 40)]):
             self.assertEqual(sysinfo.CpuSampler().percent(), 0.0)
+
+
+    def test__usage_clamping(self):
+        for idle, expected in [(30, 100.0), (75, 0.0)]:
+            with self.subTest(idle=idle), patch.object(sysinfo.CpuSampler, "_read", side_effect=[(100, 40), (120, idle)]):
+                self.assertEqual(sysinfo.CpuSampler().percent(), expected)
