@@ -51,3 +51,9 @@ class SystemInfoTests(unittest.TestCase):
         for idle, expected in [(30, 100.0), (75, 0.0)]:
             with self.subTest(idle=idle), patch.object(sysinfo.CpuSampler, "_read", side_effect=[(100, 40), (120, idle)]):
                 self.assertEqual(sysinfo.CpuSampler().percent(), expected)
+
+
+    def test_memory_unit_conversion(self):
+        content = "MemTotal: 8192 kB\nMemAvailable: 2048 kB\n"
+        with patch("builtins.open", mock_open(read_data=content)):
+            self.assertEqual(sysinfo.memory(), (6144 * 1024, 8192 * 1024))
