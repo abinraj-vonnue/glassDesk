@@ -94,3 +94,10 @@ class SystemInfoTests(unittest.TestCase):
             self.assertEqual(sampler.rates(), (0.0, 0.0))
             self.assertEqual(sampler.rates(), (0.0, 0.0))
             self.assertEqual(sampler.rates(), (40.0, 20.0))
+
+
+    def test_rapid_network_sample_handling(self):
+        with patch.object(sysinfo.NetSampler, "_read", side_effect=[(100, 50), (110, 60), (300, 100)]), patch.object(sysinfo.time, "monotonic", side_effect=[1, 1.01, 3]):
+            sampler = sysinfo.NetSampler()
+            self.assertEqual(sampler.rates(), (0.0, 0.0))
+            self.assertEqual(sampler.rates(), (100.0, 25.0))
