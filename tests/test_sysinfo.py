@@ -86,3 +86,11 @@ class SystemInfoTests(unittest.TestCase):
     def test_network_rates_per_elapsed_second(self):
         with patch.object(sysinfo.NetSampler, "_read", side_effect=[(100, 50), (300, 100)]), patch.object(sysinfo.time, "monotonic", side_effect=[1, 3]):
             self.assertEqual(sysinfo.NetSampler().rates(), (100.0, 25.0))
+
+
+    def test_network_rate_baseline_recovery(self):
+        with patch.object(sysinfo.NetSampler, "_read", side_effect=[(100, 50), None, (500, 200), (540, 220)]), patch.object(sysinfo.time, "monotonic", side_effect=[1, 2, 3, 4]):
+            sampler = sysinfo.NetSampler()
+            self.assertEqual(sampler.rates(), (0.0, 0.0))
+            self.assertEqual(sampler.rates(), (0.0, 0.0))
+            self.assertEqual(sampler.rates(), (40.0, 20.0))
