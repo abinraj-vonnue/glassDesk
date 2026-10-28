@@ -57,3 +57,8 @@ class SystemInfoTests(unittest.TestCase):
         content = "MemTotal: 8192 kB\nMemAvailable: 2048 kB\n"
         with patch("builtins.open", mock_open(read_data=content)):
             self.assertEqual(sysinfo.memory(), (6144 * 1024, 8192 * 1024))
+
+
+    def test_incomplete_memory_information(self):
+        with patch("builtins.open", mock_open(read_data="MemTotal: 8192 kB\n")):
+            self.assertIsNone(sysinfo.memory())
