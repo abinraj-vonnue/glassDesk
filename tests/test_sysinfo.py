@@ -101,3 +101,8 @@ class SystemInfoTests(unittest.TestCase):
             sampler = sysinfo.NetSampler()
             self.assertEqual(sampler.rates(), (0.0, 0.0))
             self.assertEqual(sampler.rates(), (100.0, 25.0))
+
+
+    def test_network_counter_resets(self):
+        with patch.object(sysinfo.NetSampler, "_read", side_effect=[(100, 50), (10, 5)]), patch.object(sysinfo.time, "monotonic", side_effect=[1, 2]):
+            self.assertEqual(sysinfo.NetSampler().rates(), (0.0, 0.0))
