@@ -72,3 +72,12 @@ class SystemInfoTests(unittest.TestCase):
     def test_unreadable_memory_information(self):
         with patch("builtins.open", side_effect=OSError):
             self.assertIsNone(sysinfo.memory())
+
+
+    def test_physical_network_counter_aggregation(self):
+        def counters(name, received, sent):
+            return f"{name}: {received} 0 0 0 0 0 0 0 {sent}\n"
+        interfaces = [("lo", 100, 100), ("docker0", 100, 100), ("veth0", 100, 100), ("eth0", 40, 15), ("wlan0", 5, 2)]
+        content = "header\nheader\n" + "".join(counters(*row) for row in interfaces)
+        with patch("builtins.open", mock_open(read_data=content)):
+            self.assertEqual(sysinfo.NetSampler._read(), (45, 17))
