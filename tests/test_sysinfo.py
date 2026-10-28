@@ -106,3 +106,10 @@ class SystemInfoTests(unittest.TestCase):
     def test_network_counter_resets(self):
         with patch.object(sysinfo.NetSampler, "_read", side_effect=[(100, 50), (10, 5)]), patch.object(sysinfo.time, "monotonic", side_effect=[1, 2]):
             self.assertEqual(sysinfo.NetSampler().rates(), (0.0, 0.0))
+
+
+    def test_reserved_blocks_in_disk_usage(self):
+        stats = SimpleNamespace(f_blocks=100, f_bfree=40, f_bavail=30, f_frsize=4096)
+        with patch.object(sysinfo.os, "statvfs", return_value=stats) as statvfs:
+            self.assertEqual(sysinfo.disk_usage("/"), (60 * 4096, 90 * 4096))
+        statvfs.assert_called_once_with("/")
