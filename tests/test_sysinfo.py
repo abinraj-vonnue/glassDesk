@@ -81,3 +81,8 @@ class SystemInfoTests(unittest.TestCase):
         content = "header\nheader\n" + "".join(counters(*row) for row in interfaces)
         with patch("builtins.open", mock_open(read_data=content)):
             self.assertEqual(sysinfo.NetSampler._read(), (45, 17))
+
+
+    def test_network_rates_per_elapsed_second(self):
+        with patch.object(sysinfo.NetSampler, "_read", side_effect=[(100, 50), (300, 100)]), patch.object(sysinfo.time, "monotonic", side_effect=[1, 3]):
+            self.assertEqual(sysinfo.NetSampler().rates(), (100.0, 25.0))
