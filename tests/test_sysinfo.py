@@ -113,3 +113,8 @@ class SystemInfoTests(unittest.TestCase):
         with patch.object(sysinfo.os, "statvfs", return_value=stats) as statvfs:
             self.assertEqual(sysinfo.disk_usage("/"), (60 * 4096, 90 * 4096))
         statvfs.assert_called_once_with("/")
+
+
+    def test_disk_usage_errors(self):
+        with patch.object(sysinfo.os, "statvfs", side_effect=OSError):
+            self.assertIsNone(sysinfo.disk_usage("/missing"))
