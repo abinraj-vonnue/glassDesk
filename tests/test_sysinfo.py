@@ -118,3 +118,9 @@ class SystemInfoTests(unittest.TestCase):
     def test_disk_usage_errors(self):
         with patch.object(sysinfo.os, "statvfs", side_effect=OSError):
             self.assertIsNone(sysinfo.disk_usage("/missing"))
+
+
+    def test_empty_disk_capacity(self):
+        stats = SimpleNamespace(f_blocks=0, f_bfree=0, f_bavail=0, f_frsize=4096)
+        with patch.object(sysinfo.os, "statvfs", return_value=stats):
+            self.assertIsNone(sysinfo.disk_usage("/"))
