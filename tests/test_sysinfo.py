@@ -124,3 +124,9 @@ class SystemInfoTests(unittest.TestCase):
         stats = SimpleNamespace(f_blocks=0, f_bfree=0, f_bavail=0, f_frsize=4096)
         with patch.object(sysinfo.os, "statvfs", return_value=stats):
             self.assertIsNone(sysinfo.disk_usage("/"))
+
+
+    def test_separate_home_mount_detection(self):
+        with patch.object(sysinfo.os.path, "ismount", return_value=True) as ismount:
+            self.assertTrue(sysinfo.has_separate_home())
+        ismount.assert_called_once_with("/home")
