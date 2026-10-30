@@ -130,3 +130,8 @@ class SystemInfoTests(unittest.TestCase):
         with patch.object(sysinfo.os.path, "ismount", return_value=True) as ismount:
             self.assertTrue(sysinfo.has_separate_home())
         ismount.assert_called_once_with("/home")
+
+    def test_disk_size_display_units(self):
+        for size, expected in [(2**30, "1.0 GB"), (100 * 2**30, "100 GB"), (2**40, "1.0 TB")]:
+            with self.subTest(size=size):
+                self.assertEqual(sysinfo.fmt_size(size), expected)
