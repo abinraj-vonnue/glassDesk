@@ -135,3 +135,8 @@ class SystemInfoTests(unittest.TestCase):
         for size, expected in [(2**30, "1.0 GB"), (100 * 2**30, "100 GB"), (2**40, "1.0 TB")]:
             with self.subTest(size=size):
                 self.assertEqual(sysinfo.fmt_size(size), expected)
+
+    def test_network_rate_display_units(self):
+        for rate, expected in [(999, "999 B/s"), (1024, "1 KB/s"), (2**20, "1.0 MB/s")]:
+            with self.subTest(rate=rate):
+                self.assertEqual(sysinfo.fmt_rate(rate), expected)
