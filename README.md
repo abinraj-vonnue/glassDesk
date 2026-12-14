@@ -107,3 +107,14 @@ enable the matching quick toggles and favorite-app list when available. The
 mute toggle additionally uses `pactl` (package `pulseaudio-utils`, which also
 works with PipeWire through `pipewire-pulse`); it is omitted when `pactl` is
 not installed.
+
+## Run the unit tests
+
+From the repository root, use the standard-library test runner:
+
+```sh
+python3 -m unittest discover -s tests
+```
+
+The tests cover settings and system metrics with temporary files and mocked
+inputs. They run without GTK, an X11 session, or changes to your user settings.
